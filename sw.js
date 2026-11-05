@@ -1,6 +1,6 @@
 // Keeps the app working offline. Cached files are served instantly and
 // refreshed in the background, so a new upload shows up on the next launch.
-const CACHE = 'wwa-v14';
+const CACHE = 'wwa-v15';
 const SHELL = [
   './',
   './index.html',

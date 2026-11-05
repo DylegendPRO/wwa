@@ -240,10 +240,13 @@ html.home-mode,body.home-mode{background:#FFE6F0}
 .meet-tiles div{background:rgba(255,255,255,.22);border-radius:12px;padding:6px 0 5px;width:48px;text-align:center}
 .meet-tiles b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
 .meet-tiles small{font-size:10px;font-weight:700;opacity:.9;text-transform:lowercase}
-.route{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;opacity:.95}
-.route-line{position:relative;flex:1;height:2px;margin:0 12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 6px,transparent 6px 11px)}
+.route{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;opacity:.95}
+.route .goal{display:flex;align-items:center;gap:2px;background:#fff;color:#C2185B;border-radius:999px;padding:3px 8px 3px 6px;font-size:12px;white-space:nowrap}
+.route-line{position:relative;flex:1;height:2px;margin:0 10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 6px,transparent 6px 11px)}
 .route-line i{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:2px}
-.route-line .plane{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:18px;line-height:1;transition:left 1s linear}
+.route-line .plane{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:17px;line-height:1;transition:left 1s linear}
+.route-line.from-right i{left:auto;right:0}
+.route-line.from-right .plane{transform:translate(-50%,-55%) scaleX(-1)}
 .meet.together .meet-days b{font-size:40px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -445,13 +448,24 @@ const MEET_AT = Date.parse('2026-12-15T00:00:00+03:00');      // the day we meet
 const MEET_UNTIL = Date.parse('2026-12-21T00:00:00+03:00');   // hide the card after the trip
 const pad2 = (n) => String(n).padStart(2, '0');
 
+// Dylan flies from Bogotá, she flies from Russia, both land in Istanbul.
+function routeHtml(pct, live) {
+  const id = (x) => live ? ' id="' + x + '"' : '';
+  return '<div class="route" aria-hidden="true">' +
+    '<span>Bogot\u00E1</span>' +
+    '<span class="route-line"><i' + id('cd-bar') + ' style="width:' + pct + '%"></i><span class="plane"' + id('cd-plane') + ' style="left:' + pct + '%">\u2708\uFE0F</span></span>' +
+    '<span class="goal">\u{1F4CD}Istanbul</span>' +
+    '<span class="route-line from-right"><i' + id('cd-bar2') + ' style="width:' + pct + '%"></i><span class="plane"' + id('cd-plane2') + ' style="left:' + (100 - pct) + '%">\u2708\uFE0F</span></span>' +
+    '<span>Russia</span></div>';
+}
+
 function meetHtml() {
   const now = Date.now();
   if (now >= MEET_UNTIL) return '';
   if (now >= MEET_AT) {
     return '<section class="meet together" aria-label="Together"><div class="meet-label"><span class="beat">\u{1F49E}</span> We are together!</div>' +
       '<div class="meet-days"><b>Istanbul</b></div>' +
-      '<div class="route"><span>Bogot\u00E1</span><span class="route-line"><i style="right:0"></i><span class="plane" style="left:100%">\u2708\uFE0F</span></span><span>Istanbul</span></div></section>';
+      routeHtml(100, false) + '</section>';
   }
   let left = Math.max(0, Math.floor((MEET_AT - now) / 1000));
   const d = Math.floor(left / 86400); left -= d * 86400;
@@ -462,7 +476,7 @@ function meetHtml() {
     '<div class="meet-label"><span class="beat">\u{1F49E}</span> Days until we meet again</div>' +
     '<div class="meet-main"><div class="meet-days"><b id="cd-d">' + d + '</b><span>' + (d === 1 ? 'day' : 'days') + '</span></div>' +
     '<div class="meet-tiles" aria-hidden="true"><div><b id="cd-h">' + pad2(h) + '</b><small>hours</small></div><div><b id="cd-m">' + pad2(m) + '</b><small>min</small></div><div><b id="cd-s">' + pad2(sec) + '</b><small>sec</small></div></div></div>' +
-    '<div class="route" aria-hidden="true"><span>Bogot\u00E1</span><span class="route-line"><i id="cd-bar" style="width:' + pct + '%"></i><span class="plane" id="cd-plane" style="left:' + pct + '%">\u2708\uFE0F</span></span><span>Istanbul</span></div></section>';
+    routeHtml(pct, true) + '</section>';
 }
 
 // Ticks every second while the main menu is open
@@ -476,13 +490,15 @@ setInterval(() => {
   const d = Math.floor(left / 86400); left -= d * 86400;
   const h = Math.floor(left / 3600); left -= h * 3600;
   const m = Math.floor(left / 60), sec = left - m * 60;
-  const pct = Math.min(100, Math.max(0, (now - MEET_START) / (MEET_AT - MEET_START) * 100)) + '%';
+  const p = Math.min(100, Math.max(0, (now - MEET_START) / (MEET_AT - MEET_START) * 100)), pct = p + '%';
   document.getElementById('cd-d').textContent = d;
   document.getElementById('cd-h').textContent = pad2(h);
   document.getElementById('cd-m').textContent = pad2(m);
   document.getElementById('cd-s').textContent = pad2(sec);
   document.getElementById('cd-bar').style.width = pct;
   document.getElementById('cd-plane').style.left = pct;
+  document.getElementById('cd-bar2').style.width = pct;
+  document.getElementById('cd-plane2').style.left = (100 - p) + '%';
 }, 1000);
 
 function viewHome() {
