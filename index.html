@@ -22,7 +22,7 @@ html{touch-action:manipulation}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
 body{min-height:100vh;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
 input{-webkit-user-select:text;user-select:text}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #2F6FEB;outline-offset:2px}
 
@@ -126,10 +126,10 @@ button{cursor:pointer}
 .palette button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
 .preview{display:flex;align-items:center;gap:8px}
 
-.home{min-height:100vh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#5A1838}
+.home{min-height:100vh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#5A1838}
 html.home-mode,body.home-mode{background:#FFE6F0}
 body.home-mode .tabbar,body.home-mode .fab{display:none}
-.brand{font-family:'Chewy','Plus Jakarta Sans',cursive;font-size:96px;font-weight:400;line-height:1;margin:0;display:flex;justify-content:center;gap:4px;letter-spacing:.02em}
+.brand{font-family:'Chewy','Plus Jakarta Sans',cursive;font-size:84px;font-weight:400;line-height:1;margin:0;display:flex;justify-content:center;gap:4px;letter-spacing:.02em}
 .brand span{display:inline-block;animation:hop 2.6s ease-in-out infinite;text-shadow:0 5px 0 #FFB3D1}
 .brand span:nth-child(1){color:#FF4F9A}
 .brand span:nth-child(2){color:#E0337E;animation-delay:.18s}
@@ -137,8 +137,8 @@ body.home-mode .tabbar,body.home-mode .fab{display:none}
 @keyframes hop{0%,55%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-18px) rotate(-8deg) scale(1.05)}30%{transform:translateY(0) rotate(6deg)}42%{transform:translateY(-5px) rotate(-3deg)}}
 .brand-sub{font-family:'Chewy','Plus Jakarta Sans',cursive;font-size:22px;color:#C2185B;margin-top:6px;letter-spacing:.03em}
 .today-line{display:inline-block;margin-top:16px;background:#fff;color:#9C1B55;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 3px 0 #FFC2DA}
-.quote-box{background:#fff;border-radius:28px;padding:24px 22px 18px;max-width:380px;width:100%;box-shadow:0 6px 0 #FFC2DA;display:flex;flex-direction:column;align-items:center;gap:16px}
-.quote{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:120px;justify-content:center}
+.quote-box{background:#fff;border-radius:28px;padding:20px 20px 14px;max-width:380px;width:100%;box-shadow:0 6px 0 #FFC2DA;display:flex;flex-direction:column;align-items:center;gap:16px}
+.quote{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:96px;justify-content:center}
 .quote.show{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 .quote p{font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0;color:#5A1838}
 .quote cite{font-style:normal;font-size:14px;font-weight:700;color:#C2185B}
@@ -153,7 +153,7 @@ body.home-mode .tabbar,body.home-mode .fab{display:none}
 @keyframes roll{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-34px) rotate(200deg) scale(1.1)}55%{transform:translateY(0) rotate(400deg)}72%{transform:translateY(-10px) rotate(520deg)}100%{transform:translateY(0) rotate(720deg)}}
 .dice-label{font-size:12px;font-weight:700;color:#C2185B}
 .play-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.play{width:136px;height:136px;border-radius:999px;border:none;padding:8px;display:flex;align-items:center;justify-content:center;background:conic-gradient(#FF4F9A 0 90deg,#FFB3D1 90deg 180deg,#E0337E 180deg 270deg,#FF85B8 270deg 360deg)}
+.play{width:120px;height:120px;border-radius:999px;border:none;padding:8px;display:flex;align-items:center;justify-content:center;background:conic-gradient(#FF4F9A 0 90deg,#FFB3D1 90deg 180deg,#E0337E 180deg 270deg,#FF85B8 270deg 360deg)}
 .play span{width:100%;height:100%;border-radius:999px;background:#C2185B;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .play:active span{transform:scale(.94)}
 .play-label{font-family:'Chewy','Plus Jakarta Sans',cursive;font-size:26px;color:#C2185B;letter-spacing:.03em}
@@ -228,6 +228,23 @@ html.home-mode,body.home-mode{background:#FFE6F0}
 .row-desc{font-size:13px;font-weight:500;color:#7A3A5B;line-height:1.4;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .row.done .row-desc{color:#C77A9E}
 .input.area{height:auto;min-height:100px;padding:14px 16px;resize:none;line-height:1.45;display:block;font-weight:500}
+/* ---------- Countdown to Istanbul ---------- */
+.meet{width:100%;max-width:380px;background:linear-gradient(135deg,#FF5FA4,#E0337E);color:#fff;border-radius:28px;padding:16px 18px 14px;box-shadow:0 6px 0 #A3155A;display:flex;flex-direction:column;gap:10px;text-align:left}
+.meet-label{font-family:'Chewy','Plus Jakarta Sans',cursive;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.meet-label .beat{display:inline-block;animation:beat 1.4s ease-in-out infinite}
+.meet-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.meet-days{font-family:'Chewy','Plus Jakarta Sans',cursive;line-height:.9;display:flex;align-items:baseline;gap:6px}
+.meet-days b{font-weight:400;font-size:60px;font-variant-numeric:tabular-nums}
+.meet-days span{font-size:22px}
+.meet-tiles{display:flex;gap:6px}
+.meet-tiles div{background:rgba(255,255,255,.22);border-radius:12px;padding:6px 0 5px;width:48px;text-align:center}
+.meet-tiles b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.meet-tiles small{font-size:10px;font-weight:700;opacity:.9;text-transform:lowercase}
+.route{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;opacity:.95}
+.route-line{position:relative;flex:1;height:2px;margin:0 12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 6px,transparent 6px 11px)}
+.route-line i{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:2px}
+.route-line .plane{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:18px;line-height:1;transition:left 1s linear}
+.meet.together .meet-days b{font-size:40px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -277,6 +294,7 @@ function load() {
 }
 let data = load();
 function save() {
+  scheduleSync();
   try { localStorage.setItem(KEY, JSON.stringify(data)); }
   catch (e) { alert('Could not save. The phone may be out of storage.'); }
 }
@@ -420,12 +438,60 @@ function rollDice() {
   }, reduce ? 150 : 900);
 }
 
+/* ---------- Countdown: Dylan lands in Istanbul ---------- */
+// Change these if the flight time changes (Istanbul time is +03:00).
+const MEET_START = Date.parse('2026-11-05T00:00:00-05:00');   // when the countdown started (for the plane)
+const MEET_AT = Date.parse('2026-12-15T00:00:00+03:00');      // the day we meet in Istanbul
+const MEET_UNTIL = Date.parse('2026-12-21T00:00:00+03:00');   // hide the card after the trip
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function meetHtml() {
+  const now = Date.now();
+  if (now >= MEET_UNTIL) return '';
+  if (now >= MEET_AT) {
+    return '<section class="meet together" aria-label="Together"><div class="meet-label"><span class="beat">\u{1F49E}</span> We are together!</div>' +
+      '<div class="meet-days"><b>Istanbul</b></div>' +
+      '<div class="route"><span>Bogot\u00E1</span><span class="route-line"><i style="right:0"></i><span class="plane" style="left:100%">\u2708\uFE0F</span></span><span>Istanbul</span></div></section>';
+  }
+  let left = Math.max(0, Math.floor((MEET_AT - now) / 1000));
+  const d = Math.floor(left / 86400); left -= d * 86400;
+  const h = Math.floor(left / 3600); left -= h * 3600;
+  const m = Math.floor(left / 60), sec = left - m * 60;
+  const pct = Math.min(100, Math.max(0, (now - MEET_START) / (MEET_AT - MEET_START) * 100));
+  return '<section class="meet" id="meet" aria-label="Countdown until we meet again">' +
+    '<div class="meet-label"><span class="beat">\u{1F49E}</span> Days until we meet again</div>' +
+    '<div class="meet-main"><div class="meet-days"><b id="cd-d">' + d + '</b><span>' + (d === 1 ? 'day' : 'days') + '</span></div>' +
+    '<div class="meet-tiles" aria-hidden="true"><div><b id="cd-h">' + pad2(h) + '</b><small>hours</small></div><div><b id="cd-m">' + pad2(m) + '</b><small>min</small></div><div><b id="cd-s">' + pad2(sec) + '</b><small>sec</small></div></div></div>' +
+    '<div class="route" aria-hidden="true"><span>Bogot\u00E1</span><span class="route-line"><i id="cd-bar" style="width:' + pct + '%"></i><span class="plane" id="cd-plane" style="left:' + pct + '%">\u2708\uFE0F</span></span><span>Istanbul</span></div></section>';
+}
+
+// Ticks every second while the main menu is open
+setInterval(() => {
+  if (ui.view !== 'home') return;
+  const el = document.getElementById('meet');
+  const now = Date.now();
+  if (!el) { if (now >= MEET_AT && now < MEET_AT + 2000) render(); return; }
+  if (now >= MEET_AT) { render(); return; }
+  let left = Math.floor((MEET_AT - now) / 1000);
+  const d = Math.floor(left / 86400); left -= d * 86400;
+  const h = Math.floor(left / 3600); left -= h * 3600;
+  const m = Math.floor(left / 60), sec = left - m * 60;
+  const pct = Math.min(100, Math.max(0, (now - MEET_START) / (MEET_AT - MEET_START) * 100)) + '%';
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = pad2(h);
+  document.getElementById('cd-m').textContent = pad2(m);
+  document.getElementById('cd-s').textContent = pad2(sec);
+  document.getElementById('cd-bar').style.width = pct;
+  document.getElementById('cd-plane').style.left = pct;
+}, 1000);
+
 function viewHome() {
   const tk = todayKey(), d = parseKey(tk), list = itemsOn(tk);
   const open = list.filter((i) => !i.done).length;
   const line = !list.length ? 'Nothing planned today' : open ? open + (open === 1 ? ' thing' : ' things') + ' to do today' : 'Everything done today';
   return '<div class="home">' +
     '<div><h1 class="brand" aria-label="WWA"><span aria-hidden="true">W</span><span aria-hidden="true">W</span><span aria-hidden="true">A</span></h1><div class="brand-sub">Work Work App</div><div class="today-line">' + WEEKDAYS[dow(tk)] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '. ' + line + '</div></div>' +
+    meetHtml() +
     '<div class="quote-box"><blockquote class="quote show" id="quote" aria-live="polite">' + quoteHtml() + '</blockquote>' +
     '<button class="dice-btn" data-act="roll" aria-label="Roll the dice for a new quote"><span class="die" id="die">' + dieHtml(ui.face) + '</span><span class="dice-label">Roll for a new quote</span></button></div>' +
     '<div class="play-wrap"><button class="play" data-act="play" aria-label="Start"><span><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>' +
@@ -548,6 +614,7 @@ function viewCompanies() {
     '<div class="head"><div><div class="kicker">Each company gets its own color</div><h1 class="title">Companies</h1></div></div>' +
     (rows ? '<div class="list">' + rows + '</div>' : '') +
     '<button class="btn ghost" data-act="add-co"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add company</button>' +
+    pushCard() +
     '<div class="card"><div class="card-top"><b>Backup</b></div><p class="note">Everything is saved on this phone only. Export a backup now and then, and keep it in Files or send it to yourself.</p>' +
     '<div class="two"><button class="btn soft" data-act="export">Export backup</button><button class="btn soft" data-act="import">Import backup</button></div></div>' +
     '</div>';
@@ -696,6 +763,71 @@ function checkMonthRecap() {
   if (had) monthRecap(last);
 }
 
+/* ---------- Notifications ---------- */
+// Paste your Cloudflare Worker link here (no slash at the end):
+const PUSH_URL = 'PASTE_YOUR_WORKER_URL_HERE';
+const pushConnected = () => /^https:\/\//.test(PUSH_URL);
+const pushCfg = () => (data.push = data.push || { enabled: false, morning: '08:00', evening: '20:00' });
+const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64uBytes = (str) => { let s = str.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); };
+
+function pushState() {
+  if (!pushConnected()) return { on: false, text: 'Not connected to the WWA server yet.' };
+  if (!isStandalone()) return { on: false, text: 'Open WWA from the home-screen icon to turn on notifications.' };
+  if (!pushSupported()) return { on: false, text: 'Notifications need iOS 16.4 or newer.' };
+  if (Notification.permission === 'denied') return { on: false, text: 'Notifications are blocked. Turn them on in iPhone Settings, Notifications, WWA.' };
+  const c = pushCfg();
+  if (c.enabled && c.token && Notification.permission === 'granted') return { on: true, text: 'On. Reminders come 1 hour before anything with a time.' };
+  return { on: false, can: true, text: 'Get a reminder 1 hour before each task or post, a morning summary, and an evening nudge.' };
+}
+
+let syncTimer = null;
+function scheduleSync() { clearTimeout(syncTimer); syncTimer = setTimeout(syncPush, 1500); }
+async function syncPush() {
+  const c = data.push;
+  if (!pushConnected() || !c || !c.token) return;
+  const from = addDays(todayKey(), -1), to = addDays(todayKey(), 45);
+  const items = data.items.filter((i) => i.date >= from && i.date <= to).map((i) => ({ id: i.id, kind: i.kind, title: i.title, company: coOf(i).name, date: i.date, time: i.time || '', done: !!i.done }));
+  try {
+    await fetch(PUSH_URL + '/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-WWA-Token': c.token },
+      body: JSON.stringify({ enabled: !!c.enabled, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, morning: c.morning, evening: c.evening, items })
+    });
+  } catch (e) { /* offline: syncs again on the next change or launch */ }
+}
+
+async function enablePush() {
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { render(); return; }
+  const reg = await navigator.serviceWorker.ready;
+  const { key } = await (await fetch(PUSH_URL + '/key')).json();
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(key) });
+  const c = pushCfg();
+  const res = await fetch(PUSH_URL + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subscription: sub.toJSON(), token: c.token }) });
+  if (res.status === 403) { alert('The WWA server is already linked to another install. Ask Dylan to reset it.'); return; }
+  if (!res.ok) throw new Error('server said ' + res.status);
+  c.token = (await res.json()).token;
+  c.enabled = true;
+  save(); await syncPush(); render();
+}
+
+function pushCard() {
+  if (!pushConnected()) return '';
+  const st = pushState(), c = pushCfg();
+  let inner = '<p class="note">' + st.text + '</p>';
+  if (st.on) {
+    inner += '<div class="two"><div class="field"><label class="flabel" for="p-morning">Morning summary</label><input class="input" id="p-morning" type="time" data-pushfield="morning" value="' + (c.morning || '') + '"></div>' +
+      '<div class="field"><label class="flabel" for="p-evening">Evening nudge</label><input class="input" id="p-evening" type="time" data-pushfield="evening" value="' + (c.evening || '') + '"></div></div>' +
+      '<div class="two"><button class="btn soft" data-act="push-test">Send a test</button><button class="btn soft" data-act="push-off">Turn off</button></div>';
+  } else if (st.can) {
+    inner += '<button class="btn dark" data-act="push-on">Turn on notifications</button>';
+  }
+  return '<div class="card"><div class="card-top"><b>Notifications</b><span>' + (st.on ? 'On' : 'Off') + '</span></div>' + inner + '</div>';
+}
+
 /* ---------- Actions ---------- */
 const actions = {
   'tab': (el) => { ui.rolls = 0; ui.view = el.dataset.view; if (ui.view === 'month') ui.month = ui.sel.slice(0, 7); render(); window.scrollTo(0, 0); },
@@ -709,6 +841,15 @@ const actions = {
     if (it.done && day.length && day.every((i) => i.done)) celebrate(day);
   },
   'recap': () => monthRecap(ui.month),
+  'push-on': () => { enablePush().catch((e) => alert('Could not turn on notifications: ' + e.message)); },
+  'push-off': () => { pushCfg().enabled = false; save(); syncPush(); render(); },
+  'push-test': async () => {
+    try {
+      await syncPush();
+      const r = await fetch(PUSH_URL + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WWA-Token': pushCfg().token }, body: '{}' });
+      if (!r.ok) alert('The test did not go through (' + r.status + '). Try turning notifications off and on.');
+    } catch (e) { alert('No connection to the WWA server.'); }
+  },
   'close-party': () => { document.getElementById('party-root').innerHTML = ''; },
   'edit': (el) => { const it = data.items.find((i) => i.id === el.dataset.id); if (it) openItemSheet(it); },
   'add': () => openItemSheet(null),
@@ -788,6 +929,10 @@ document.addEventListener('click', (e) => {
   const fn = actions[el.dataset.act];
   if (fn) fn(el, e);
 });
+document.addEventListener('change', (e) => {
+  const f = e.target.dataset && e.target.dataset.pushfield;
+  if (f) { pushCfg()[f] = e.target.value; save(); }
+});
 document.addEventListener('input', (e) => {
   const f = e.target.dataset && e.target.dataset.field;
   if (f && ui.sheet) { ui.sheet.draft[f] = e.target.value; if (ui.sheet.error) { ui.sheet.error = null; const er = document.querySelector('.err'); if (er) er.remove(); } }
@@ -815,6 +960,7 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 data.items.forEach(snap); save();
 render();
 checkMonthRecap();
+syncPush();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
