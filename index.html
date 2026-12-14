@@ -14,7 +14,7 @@
 <title>WWA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F5F7;--card:#FFFFFF;--ink:#16181D;--muted:#5B6170;--faint:#8A8F9C;--line:#E3E5EA;--line2:#EDEEF2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -248,6 +248,30 @@ html.home-mode,body.home-mode{background:#FFE6F0}
 .route-line.from-right i{left:auto;right:0}
 .route-line.from-right .plane{transform:translate(-50%,-55%) scaleX(-1)}
 .meet.together .meet-days b{font-size:40px}
+/* ---------- Love letter (Dec 15, 3 pm) ---------- */
+.letter-again{border:none;background:#fff;color:#C2185B;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;min-height:44px;align-self:flex-start;box-shadow:0 3px 0 #A3155A}
+.love{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 40%,#FFE6F0 0,#FFC2DA 70%,#FF9EC6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px);overflow:hidden;animation:fade .5s}
+.love .float{position:absolute;bottom:-40px;font-size:22px;pointer-events:none;animation:floatUp linear infinite;opacity:.8}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(var(--r))}}
+.env{position:relative;z-index:2;border:none;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:18px;animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+.env-body{position:relative;width:280px;height:184px;border-radius:14px;background:#fff;box-shadow:0 10px 0 #E0337E33,0 18px 40px rgba(194,24,91,.25);overflow:hidden}
+.env-body::before{content:'';position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#FFE6F0 50%) left bottom/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,#FFE6F0 50%) right bottom/50% 100% no-repeat}
+.env-flap{position:absolute;left:0;right:0;top:0;height:110px;background:#FFD0E2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease}
+.env-seal{position:absolute;left:50%;top:86px;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:999px;background:#E0337E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 #A3155A;animation:beat 1.3s ease-in-out infinite}
+.env-to{font-family:'Dancing Script','Chewy',cursive;font-size:30px;font-weight:700;color:#C2185B}
+.env-hint{font-size:14px;font-weight:700;color:#9C1B55}
+.env.opening .env-flap{transform:rotateX(180deg)}
+.env.opening .env-seal{opacity:0;transition:opacity .2s}
+.paper{position:relative;z-index:2;width:100%;max-width:380px;max-height:100%;overflow-y:auto;background:#FFFDF8;border-radius:22px;padding:34px 28px 26px;box-shadow:0 12px 0 #E0337E26,0 24px 50px rgba(194,24,91,.25);text-align:left;animation:unfold .9s cubic-bezier(.2,1.2,.4,1)}
+.paper::before{content:'';position:absolute;inset:12px;border:1.5px dashed #FFC2DA;border-radius:14px;pointer-events:none}
+@keyframes unfold{from{transform:translateY(60px) scale(.85);opacity:0}}
+.paper .dear{font-family:'Dancing Script','Chewy',cursive;font-size:30px;font-weight:700;color:#C2185B;margin:0 0 14px}
+.paper .msg{font-family:'Dancing Script','Chewy',cursive;font-size:31px;font-weight:600;line-height:1.35;color:#5A1838;margin:0}
+.paper .msg span{display:inline;opacity:0;animation:inkIn .6s ease forwards}
+@keyframes inkIn{to{opacity:1}}
+.paper .sign{font-family:'Dancing Script','Chewy',cursive;font-size:28px;font-weight:700;color:#E0337E;text-align:right;margin:22px 0 4px}
+.paper .when{font-size:12px;font-weight:700;color:#C77A9E;text-align:right;margin:0 0 20px}
+.paper .btn{position:relative}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -275,6 +299,7 @@ html.home-mode,body.home-mode{background:#FFE6F0}
 
 <div id="sheet-root"></div>
 <div id="party-root"></div>
+<div id="love-root"></div>
 <input type="file" id="import-file" accept="application/json,.json" hidden>
 
 <script>
@@ -444,7 +469,7 @@ function rollDice() {
 /* ---------- Countdown: Dylan lands in Istanbul ---------- */
 // Change these if the flight time changes (Istanbul time is +03:00).
 const MEET_START = Date.parse('2026-11-05T00:00:00-05:00');   // when the countdown started (for the plane)
-const MEET_AT = Date.parse('2026-12-15T00:00:00+03:00');      // the day we meet in Istanbul
+const MEET_AT = Date.parse('2026-12-15T15:00:00+03:00');      // we meet in Istanbul: Dec 15, 3:00 pm Istanbul time
 const MEET_UNTIL = Date.parse('2026-12-21T00:00:00+03:00');   // hide the card after the trip
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -465,7 +490,7 @@ function meetHtml() {
   if (now >= MEET_AT) {
     return '<section class="meet together" aria-label="Together"><div class="meet-label"><span class="beat">\u{1F49E}</span> We are together!</div>' +
       '<div class="meet-days"><b>Istanbul</b></div>' +
-      routeHtml(100, false) + '</section>';
+      routeHtml(100, false) + '<button class="letter-again" data-act="open-letter">\u{1F48C} Read my letter again</button></section>';
   }
   let left = Math.max(0, Math.floor((MEET_AT - now) / 1000));
   const d = Math.floor(left / 86400); left -= d * 86400;
@@ -479,13 +504,52 @@ function meetHtml() {
     routeHtml(pct, true) + '</section>';
 }
 
+const LETTER = "Let\u2019s enjoy this time together and create lots of memories. I love you Evgeniya, I\u2019m so happy to be your partner.";
+
+function floaters() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return '';
+  let h = '';
+  const e = ['\u{1F496}', '\u{1F497}', '\u{1F495}', '\u2728', '\u{1F338}'];
+  for (let i = 0; i < 18; i++) {
+    h += '<span class="float" style="left:' + (Math.random() * 100) + '%;animation-duration:' + (7 + Math.random() * 7) + 's;animation-delay:' + (-Math.random() * 12) + 's;--r:' + (Math.random() * 60 - 30) + 'deg">' + e[i % e.length] + '</span>';
+  }
+  return h;
+}
+
+// Step 1: a sealed envelope. Step 2: the letter.
+function showLetter() {
+  document.getElementById('love-root').innerHTML =
+    '<div class="love" role="dialog" aria-modal="true" aria-label="A letter for Evgeniya">' + floaters() +
+    '<button class="env" data-act="open-envelope" aria-label="Open the letter"><span class="env-body"><span class="env-flap"></span><span class="env-seal">\u{1F496}</span></span>' +
+    '<span class="env-to">For Evgeniya</span><span class="env-hint">Tap to open</span></button></div>';
+}
+function openEnvelope(btn) {
+  btn.classList.add('opening');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    const words = LETTER.split(' ');
+    const msg = words.map((w, i) => '<span style="animation-delay:' + (reduce ? 0 : (0.6 + i * 0.12)) + 's">' + esc(w) + ' </span>').join('');
+    const love = document.querySelector('.love');
+    if (!love) return;
+    love.querySelector('.env').remove();
+    love.insertAdjacentHTML('beforeend',
+      '<article class="paper"><p class="dear">My love,</p><p class="msg">' + msg + '</p>' +
+      '<p class="sign">\u2014 Dylan \u{1F496}</p><p class="when">Istanbul, December 15</p>' +
+      '<button class="btn dark" data-act="close-letter">I love you too &lt;3</button></article>');
+  }, reduce ? 0 : 650);
+}
+// Shows by itself the first time WWA is opened after we meet (Dec 15, 3 pm Istanbul).
+function checkLetter() {
+  if (Date.now() >= MEET_AT && !data.letterSeen && !document.querySelector('.love')) { data.letterSeen = true; save(); showLetter(); }
+}
+
 // Ticks every second while the main menu is open
 setInterval(() => {
   if (ui.view !== 'home') return;
   const el = document.getElementById('meet');
   const now = Date.now();
-  if (!el) { if (now >= MEET_AT && now < MEET_AT + 2000) render(); return; }
-  if (now >= MEET_AT) { render(); return; }
+  if (!el) { if (now >= MEET_AT && now < MEET_AT + 2000) render(); checkLetter(); return; }
+  if (now >= MEET_AT) { render(); checkLetter(); return; }
   let left = Math.floor((MEET_AT - now) / 1000);
   const d = Math.floor(left / 86400); left -= d * 86400;
   const h = Math.floor(left / 3600); left -= h * 3600;
@@ -866,6 +930,9 @@ const actions = {
       if (!r.ok) alert('The test did not go through (' + r.status + '). Try turning notifications off and on.');
     } catch (e) { alert('No connection to the WWA server.'); }
   },
+  'open-letter': () => showLetter(),
+  'open-envelope': (el) => openEnvelope(el),
+  'close-letter': () => { document.getElementById('love-root').innerHTML = ''; },
   'close-party': () => { document.getElementById('party-root').innerHTML = ''; },
   'edit': (el) => { const it = data.items.find((i) => i.id === el.dataset.id); if (it) openItemSheet(it); },
   'add': () => openItemSheet(null),
@@ -976,6 +1043,9 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 data.items.forEach(snap); save();
 render();
 checkMonthRecap();
+checkLetter();
+if (location.hash === '#letter') showLetter(); // preview: add #letter to the link
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLetter(); });
 syncPush();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
